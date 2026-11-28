@@ -4,7 +4,7 @@ import { assertBudget, llmModel, recordUsage, requireLlm, structuredVia, type Im
 import type * as z from 'zod';
 import type { Caller } from './api';
 
-/** Runs a structured call on Claude, or on Gemini when only that key is set: budget check first, usage recorded after. */
+/** Runs a structured call on Anthropic, or on Gemini when only that key is set: budget check first, usage recorded after. */
 export async function runLlm<T extends z.ZodType>(
   sb: ServiceClient,
   caller: Caller,

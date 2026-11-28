@@ -80,7 +80,7 @@ export async function importProduct(ctx: JobContext, product: ProductRow): Promi
   const page = await scrapeProductPage(product.source_url);
   ctx.checkAborted();
   let extract = heuristicExtract(page);
-  let usedClaude = false;
+  let usedLlm = false;
   if (await llmAvailable(ctx)) {
     ctx.progress(30, 'Understanding the product');
     const { data } = await runLlm(ctx, {
@@ -91,7 +91,7 @@ export async function importProduct(ctx: JobContext, product: ProductRow): Promi
       meta: { productId: product.id },
     });
     extract = data;
-    usedClaude = true;
+    usedLlm = true;
   }
   // Only keep image URLs that were actually on the page.
   const known = new Set([...page.images, ...page.logos]);
@@ -132,7 +132,7 @@ export async function importProduct(ctx: JobContext, product: ProductRow): Promi
       }),
       image_asset_ids: imageIds,
       logo_asset_id: logoId,
-      raw: asJson({ source: page.source, siteName: page.siteName, canonicalUrl: page.canonicalUrl, themeColor: page.themeColor, images: page.images.slice(0, 40), extractedWith: usedClaude ? 'claude' : 'page' }),
+      raw: asJson({ source: page.source, siteName: page.siteName, canonicalUrl: page.canonicalUrl, themeColor: page.themeColor, images: page.images.slice(0, 40), extractedWith: usedLlm ? 'llm' : 'page' }),
       status: 'ready',
       error: null,
     })

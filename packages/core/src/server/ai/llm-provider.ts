@@ -9,18 +9,18 @@ export interface LlmAccess {
   apiKey: string;
 }
 
-/** Thrown when a text task has neither a Claude nor a Gemini key to run on. */
+/** Thrown when a text task has neither an Anthropic nor a Gemini key to run on. */
 export class LlmNotConfiguredError extends ProviderNotConfiguredError {
   constructor() {
     super('anthropic');
-    this.message = 'No AI text model is connected. Add a Claude key, or a free Gemini key, in Settings → Providers.';
+    this.message = 'No AI text model is connected. Add an Anthropic key, or a free Gemini key, in Settings → Providers.';
   }
 }
 
-/** The text model a workspace can use: its Claude key first, else a Gemini key (the free fallback). */
+/** The text model a workspace can use: its Anthropic key first, else a Gemini key (the free fallback). */
 export async function llmAccess(workspaceId: string | null | undefined): Promise<LlmAccess | null> {
-  const claude = await providerKey(workspaceId, 'anthropic');
-  if (claude) return { provider: 'anthropic', apiKey: claude };
+  const anthropicKey = await providerKey(workspaceId, 'anthropic');
+  if (anthropicKey) return { provider: 'anthropic', apiKey: anthropicKey };
   const gemini = await providerKey(workspaceId, 'gemini');
   return gemini ? { provider: 'gemini', apiKey: gemini } : null;
 }

@@ -25,7 +25,7 @@ export const GET = route({ query }, async ({ sb, caller, query: q }) => {
 /** Reads a product page in the background: facts, copy angles, colors, images and logo. */
 export const POST = route({ body: productImportSchema, limit: ['products', 60, 3600] }, async ({ sb, caller, body }) => {
   const url = assertSafeUrl(body.url).toString();
-  // Claude is optional here: without it the import keeps only what the page states.
+  // The LLM is optional here: without it the import keeps only what the page states.
   if (await hasLlm(sb, caller.workspaceId)) await assertBudget(sb, caller.workspaceId, llmTaskUsd('extractProduct'));
   const row = check(await sb.from('products').insert({ workspace_id: caller.workspaceId, source_url: url, status: 'importing', created_by: caller.userId }).select('*').single(), 'Could not start the import');
   const job = await enqueueJob(sb, { type: 'product.import', payload: { productId: row.id }, workspaceId: caller.workspaceId, createdBy: caller.userId, priority: 5, idempotencyKey: `product.import:${row.id}` });

@@ -6,7 +6,7 @@ import type { JobView, Me } from '@/lib/types';
 import type { Caller } from './api';
 
 /** Which AI/publishing providers have a key, from the workspace's own keys or the server env. */
-/** True when the workspace can run text tasks: a Claude key, or Gemini as the free fallback. */
+/** True when the workspace can run text tasks: an Anthropic key, or Gemini as the free fallback. */
 export async function hasLlm(sb: ServiceClient, workspaceId: string): Promise<boolean> {
   const p = await providerStatus(sb, workspaceId);
   return p.anthropic || p.gemini;

@@ -157,7 +157,7 @@ async function inspirationFacts(ctx: JobContext, workspaceId: string): Promise<s
 }
 
 const research: StepRunner = async (ctx, run, steps) => {
-  if (!(await llmAvailable(ctx))) throw new PermanentError('Add a Claude API key in Settings → Providers to use agent mode.');
+  if (!(await llmAvailable(ctx))) throw new PermanentError('Add an Anthropic or Gemini key in Settings → Providers to use agent mode.');
   ctx.progress(5, 'Reading the product page');
   const product = await ensureProduct(ctx, run);
   ctx.progress(45, 'Studying competitor ads');

@@ -165,7 +165,7 @@ export const mediaScore: JobHandler<'media.score'> = {
   async run(ctx, { assetId, platform }) {
     const asset = await loadAsset(ctx.sb, ctx.workspaceId, assetId);
     if (asset.type !== 'video' && asset.type !== 'image') throw new PermanentError('Ad scoring works on videos and images.');
-    if (!(await llmAvailable(ctx))) throw new PermanentError('Add a Claude API key in Settings → Providers to score ads.');
+    if (!(await llmAvailable(ctx))) throw new PermanentError('Add an Anthropic or Gemini key in Settings → Providers to score ads.');
     ctx.progress(5, 'Reading ad');
     const file = await downloadAsset(ctx, asset);
     ctx.progress(20, 'Listening');

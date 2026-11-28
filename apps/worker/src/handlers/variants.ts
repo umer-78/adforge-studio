@@ -45,7 +45,7 @@ export const variantsPlan: JobHandler<'variants.plan'> = {
   async run(ctx, { batchId }) {
     const batch = await loadBatch(ctx, batchId);
     if (batch.status !== 'planning') return { skipped: batch.status };
-    if (!(await llmAvailable(ctx))) throw new PermanentError('Add a Claude API key in Settings → Providers to plan variants.');
+    if (!(await llmAvailable(ctx))) throw new PermanentError('Add an Anthropic or Gemini key in Settings → Providers to plan variants.');
     const { tl } = await sourceTimeline(ctx, batch);
     const assets = await loadAssets(ctx.sb, batch.workspace_id, mediaIds(tl));
     const seeded = parseVariants(batch.variants);

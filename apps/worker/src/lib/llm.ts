@@ -9,7 +9,7 @@ export interface LlmCall<T extends z.ZodType> extends Omit<StructuredRequest<T>,
   meta?: Record<string, unknown>;
 }
 
-/** Runs a structured task on Claude (or Gemini when only that key is set) within the workspace budget and records its cost. */
+/** Runs a structured task on Anthropic (or Gemini when only that key is set) within the workspace budget and records its cost. */
 export async function runLlm<T extends z.ZodType>(ctx: JobContext, call: LlmCall<T>): Promise<{ data: z.infer<T>; costUsd: number; model: string }> {
   const workspaceId = ctx.workspaceId;
   const access = await requireLlm(workspaceId);
@@ -35,14 +35,14 @@ export async function runLlm<T extends z.ZodType>(ctx: JobContext, call: LlmCall
   return { data: res.data, costUsd: res.costUsd, model: res.model };
 }
 
-/** True when the workspace (or the server) has a Claude or Gemini key. */
+/** True when the workspace (or the server) has an Anthropic or Gemini key. */
 export const llmAvailable = async (ctx: JobContext) => !!(await llmAccess(ctx.job.workspace_id));
 
 export async function jpegInput(file: string): Promise<ImageInput> {
   return { base64: (await readFile(file)).toString('base64'), mediaType: 'image/jpeg' };
 }
 
-/** Frames labelled with their timestamps, as Claude image inputs. */
+/** Frames labelled with their timestamps, as LLM image inputs. */
 export async function frameInputs(frames: { t: number; file: string }[]): Promise<{ label: string; image: ImageInput }[]> {
   return Promise.all(frames.map(async (f) => ({ label: `Frame at ${f.t.toFixed(1)}s:`, image: await jpegInput(f.file) })));
 }

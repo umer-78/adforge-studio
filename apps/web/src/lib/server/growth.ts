@@ -26,16 +26,16 @@ const strs = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => ty
 const text = (v: unknown) => (typeof v === 'string' ? v : '');
 const ids = (list: (string | null | undefined)[]) => [...new Set(list.filter((x): x is string => !!x))];
 
-/** Typical cost of one structured Claude task with the configured model. */
+/** Typical cost of one structured LLM task with the configured model. */
 export function llmTaskUsd(task: LlmTask): number {
   const t = LLM_TASKS[task];
   return llmEstimate(modelForTier(t.tier), t.input, t.output);
 }
 
-/** Claude must be configured and the monthly budget must cover the estimate. Returns the estimate. */
+/** A text model (Anthropic or Gemini) must be configured and the monthly budget must cover the estimate. Returns the estimate. */
 export async function assertLlmReady(sb: ServiceClient, caller: Caller, usd: number, what: string): Promise<number> {
   const providers = await providerStatus(sb, caller.workspaceId);
-  if (!providers.anthropic && !providers.gemini) throw new AppError('provider_not_configured', `Add a Claude key, or a free Gemini key, in Settings → Providers to ${what}.`, 400, { provider: 'anthropic' });
+  if (!providers.anthropic && !providers.gemini) throw new AppError('provider_not_configured', `Add an Anthropic key, or a free Gemini key, in Settings → Providers to ${what}.`, 400, { provider: 'anthropic' });
   await assertBudget(sb, caller.workspaceId, usd);
   return usd;
 }
@@ -211,7 +211,7 @@ export async function toVariantBatchViews(sb: ServiceClient, workspaceId: string
 }
 
 /**
- * Up-front price of a variant batch: planning with Claude, plus re-voicing every voice-over line per
+ * Up-front price of a variant batch: planning with the LLM, plus re-voicing every voice-over line per
  * variant when voices vary. Rendering runs on the worker and costs nothing extra.
  */
 export async function variantBatchEstimate(sb: ServiceClient, workspaceId: string, tl: TimelineData, dims: readonly string[], count: number): Promise<{ usd: number; voiceChars: number }> {

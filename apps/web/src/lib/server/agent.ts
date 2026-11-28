@@ -34,7 +34,7 @@ const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string =>
 const ids = (list: (string | null | undefined)[]) => [...new Set(list.filter((x): x is string => !!x))];
 const round4 = (n: number) => Math.round(n * 10_000) / 10_000;
 
-const PROVIDER_LABEL: Partial<Record<KeyProvider, string>> = { fal: 'fal.ai', replicate: 'Replicate', agnes: 'Agnes', elevenlabs: 'ElevenLabs', anthropic: 'Claude', openai: 'OpenAI' };
+const PROVIDER_LABEL: Partial<Record<KeyProvider, string>> = { fal: 'fal.ai', replicate: 'Replicate', agnes: 'Agnes', elevenlabs: 'ElevenLabs', anthropic: 'Anthropic', openai: 'OpenAI' };
 
 export const agentSpent = (steps: AgentSteps) => round4(AGENT_STEPS.reduce((sum, s) => sum + steps[s].costUsd, 0));
 
@@ -189,10 +189,10 @@ export async function estimateStep(sb: ServiceClient, run: AgentRunRow, steps: A
   if (step === 'research') {
     const { data: product } = run.product_id ? await sb.from('products').select('status').eq('id', run.product_id).maybeSingle() : { data: null };
     const ready = product?.status === 'ready';
-    return { usd: round4(llmTaskUsd('research') + (ready ? 0 : llmTaskUsd('extractProduct'))), approx: true, detail: ready ? 'Research with Claude' : 'Read the product page, then research with Claude' };
+    return { usd: round4(llmTaskUsd('research') + (ready ? 0 : llmTaskUsd('extractProduct'))), approx: true, detail: ready ? 'Research with AI' : 'Read the product page, then research with AI' };
   }
-  if (step === 'script') return { usd: round4(llmTaskUsd('writeScript')), approx: true, detail: 'Script and storyboard with Claude' };
-  if (step === 'optimize') return { usd: round4(llmTaskUsd('optimize')), approx: true, detail: 'Read results with Claude' };
+  if (step === 'script') return { usd: round4(llmTaskUsd('writeScript')), approx: true, detail: 'Script and storyboard with AI' };
+  if (step === 'optimize') return { usd: round4(llmTaskUsd('optimize')), approx: true, detail: 'Read results with AI' };
   if (step === 'launch') return { usd: 0, approx: false, detail: 'Creating paused ads is free. Spend starts only when you activate them.' };
 
   const model = agentVideoModel(steps.config, edits);
@@ -264,7 +264,7 @@ async function launchAccounts(sb: ServiceClient, workspaceId: string, cfg: Agent
 export async function assertStepReady(sb: ServiceClient, caller: Caller, steps: AgentSteps, step: AgentStep, edits: Record<string, unknown>, output: Record<string, unknown>, usd: number) {
   const providers = await providerStatus(sb, caller.workspaceId);
   if (step === 'research' || step === 'script' || step === 'optimize') {
-    if (!providers.anthropic && !providers.gemini) throw new AppError('provider_not_configured', 'Add a Claude key, or a free Gemini key, in Settings → Providers to use agent mode.', 400, { provider: 'anthropic' });
+    if (!providers.anthropic && !providers.gemini) throw new AppError('provider_not_configured', 'Add an Anthropic key, or a free Gemini key, in Settings → Providers to use agent mode.', 400, { provider: 'anthropic' });
   }
   if (step === 'script' && !isRecord(steps.research.output.brief)) throw badRequest('Run the research step first.');
   if (step === 'generate') {

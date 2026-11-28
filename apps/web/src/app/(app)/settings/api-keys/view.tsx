@@ -174,7 +174,7 @@ function CreateKeyDialog({ open, onOpenChange, onCreated }: { open: boolean; onO
             if (name.trim() && scopes.length) create.mutate();
           }}
         >
-          <Field label="Name" hint="Where it is used, e.g. “Claude Code” or “Zapier”.">
+          <Field label="Name" hint="Where it is used, e.g. “Laptop assistant” or “Zapier”.">
             <Input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} autoFocus />
           </Field>
           <fieldset className="space-y-2">
@@ -259,14 +259,14 @@ function McpSection() {
   return (
     <SettingsSection
       title="Connect an AI assistant (MCP)"
-      description="Let Claude or another MCP client search your library, write scripts, price and start generations, run the agent and schedule posts. Paid steps show the price first, and budgets apply."
+      description="Let an AI assistant (any MCP client) search your library, write scripts, price and start generations, run the agent and schedule posts. Paid steps show the price first, and budgets apply."
     >
       <ol className="list-decimal space-y-4 pl-5 text-sm marker:text-muted-foreground">
         <li className="space-y-2">
           <p>Create a key above with the scopes the assistant needs (Read and Generate cover most uses).</p>
         </li>
         <li className="space-y-2">
-          <p>In Claude Code, run:</p>
+          <p>From a command-line assistant, run:</p>
           <CodeBlock code={cli} label="command" />
         </li>
         <li className="space-y-2">

@@ -99,7 +99,7 @@ describe('Gemini pricing', () => {
     expect(geminiCost('gemini-3.8-flash', usage)).toBeCloseTo(4.5);
   });
 
-  it('is used by the shared cost table instead of the Claude fallback', () => {
+  it('is used by the shared cost table instead of the Anthropic fallback', () => {
     expect(llmCost('gemini-3.8-flash', { input_tokens: 1_000_000 })).toBeCloseTo(0.75);
     expect(llmCost('gemini-3.1-flash-lite', { output_tokens: 1_000_000 })).toBeCloseTo(1.5);
   });

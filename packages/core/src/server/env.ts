@@ -57,7 +57,7 @@ const envSchema = z.object({
   LLM_MODEL: z.string().default('claude-opus-5-5'),
   LLM_FAST_MODEL: z.string().default('claude-sonnet-5-5'),
   ANTHROPIC_SERVER_FALLBACKS: flag(true),
-  /** Google Gemini, the free-tier fallback for text tasks when no Claude key is set. Aliases follow Google's current Flash models. */
+  /** Google Gemini, the free-tier fallback for text tasks when no Anthropic key is set. Aliases follow Google's current Flash models. */
   GEMINI_API_KEY: optional,
   GEMINI_MODEL: z.string().default('gemini-flash-latest'),
   GEMINI_FAST_MODEL: z.string().default('gemini-flash-lite-latest'),
