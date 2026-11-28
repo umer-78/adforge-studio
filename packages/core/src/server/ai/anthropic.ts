@@ -41,7 +41,7 @@ export function modelForTier(tier: 'smart' | 'fast' = 'smart'): string {
 }
 
 /**
- * Runs Claude with a structured output schema. Server-side fallbacks retry a
+ * Runs the Anthropic model with a structured output schema. Server-side fallbacks retry a
  * declined request on another model instead of returning a refusal.
  */
 export async function structured<T extends z.ZodType>(req: StructuredRequest<T>): Promise<StructuredResult<z.infer<T>>> {
@@ -89,8 +89,8 @@ export async function structured<T extends z.ZodType>(req: StructuredRequest<T>)
 }
 
 function mapError(err: unknown): Error {
-  if (err instanceof Anthropic.AuthenticationError) return new AppError('provider_auth', 'The Claude API key was rejected. Check Settings → Providers.', 401);
-  if (err instanceof Anthropic.RateLimitError) return new AppError('provider_rate_limited', 'Claude is rate limiting requests. Try again in a minute.', 429);
-  if (err instanceof Anthropic.APIError && (err.status ?? 0) >= 500) return new AppError('provider_unavailable', 'Claude is temporarily unavailable. Try again shortly.', 503);
+  if (err instanceof Anthropic.AuthenticationError) return new AppError('provider_auth', 'The Anthropic API key was rejected. Check Settings → Providers.', 401);
+  if (err instanceof Anthropic.RateLimitError) return new AppError('provider_rate_limited', 'Anthropic is rate limiting requests. Try again in a minute.', 429);
+  if (err instanceof Anthropic.APIError && (err.status ?? 0) >= 500) return new AppError('provider_unavailable', 'Anthropic is temporarily unavailable. Try again shortly.', 503);
   return err instanceof Error ? err : new Error(String(err));
 }

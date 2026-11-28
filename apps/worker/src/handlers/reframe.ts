@@ -84,11 +84,11 @@ interface Tracking {
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
-/** Where the subject is at each sample time (0–1 of the frame), from Claude when a key is set, else the centre. */
+/** Where the subject is at each sample time (0–1 of the frame), from the LLM when a key is set, else the centre. */
 async function trackSubject(ctx: JobContext, asset: AssetRow, file: string, times: number[], W: number, H: number, aspects: PackAspect[]): Promise<Tracking> {
   const centre = { samples: times.map((t) => ({ t, cx: 0.5, cy: 0.5, confidence: 1 })), subject: null };
   if (!(await llmAvailable(ctx))) {
-    ctx.log.info('no Claude key; using a centre crop');
+    ctx.log.info('no LLM key; using a centre crop');
     return centre;
   }
   const dir = path.join(await ctx.tmp(), 'reframe');

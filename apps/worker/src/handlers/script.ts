@@ -11,7 +11,7 @@ export const scriptWrite: JobHandler<'script.write'> = {
     const { data: script } = await ctx.sb.from('scripts').select('*').eq('id', scriptId).eq('workspace_id', ctx.workspaceId).maybeSingle();
     if (!script) throw new PermanentError('This script no longer exists.');
     if (script.status !== 'generating') return { skipped: script.status };
-    if (!(await llmAvailable(ctx))) throw new PermanentError('Add a Claude API key in Settings → Providers to write scripts.');
+    if (!(await llmAvailable(ctx))) throw new PermanentError('Add an Anthropic or Gemini key in Settings → Providers to write scripts.');
     const brief = scriptBriefSchema.parse(isRecord(script.brief) ? script.brief : {});
     const { brand, tone, name } = await workspaceBrand(ctx.sb, script.workspace_id);
 

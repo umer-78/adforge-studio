@@ -87,7 +87,7 @@ export const unknownField = (message: string) => /unknown name|cannot find field
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** Runs Gemini with a structured output schema: the same contract as the Claude call it stands in for. */
+/** Runs Gemini with a structured output schema: the same contract as the Anthropic call it stands in for. */
 export async function structuredGemini<T extends z.ZodType>(req: StructuredRequest<T>): Promise<StructuredResult<z.infer<T>>> {
   const first = req.model && req.model.startsWith('gemini') ? req.model : geminiModelForTier(req.tier);
   const models = [...new Set([first, ...FALLBACK_MODELS])];

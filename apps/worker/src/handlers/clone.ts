@@ -144,7 +144,7 @@ async function referenceAspect(ctx: JobContext, assetId: string) {
 
 export const adClone: JobHandler<'ad.clone'> = {
   async run(ctx, { blueprintId, step }) {
-    if (!(await llmAvailable(ctx))) throw new PermanentError('Add a Claude API key in Settings → Providers to clone ads.');
+    if (!(await llmAvailable(ctx))) throw new PermanentError('Add an Anthropic or Gemini key in Settings → Providers to clone ads.');
     const bp = await loadBlueprint(ctx, blueprintId);
     if (step === 'analyze') {
       await ctx.sb.from('ad_blueprints').update({ status: 'analyzing', error: null, job_id: ctx.job.id }).eq('id', bp.id);
@@ -165,7 +165,7 @@ export const adClone: JobHandler<'ad.clone'> = {
 
 export const inspirationAnalyze: JobHandler<'inspiration.analyze'> = {
   async run(ctx, { inspirationAdId }) {
-    if (!(await llmAvailable(ctx))) throw new PermanentError('Add a Claude API key in Settings → Providers to analyze ads.');
+    if (!(await llmAvailable(ctx))) throw new PermanentError('Add an Anthropic or Gemini key in Settings → Providers to analyze ads.');
     const { data: ad } = await ctx.sb.from('inspiration_ads').select('*').eq('id', inspirationAdId).eq('workspace_id', ctx.workspaceId).maybeSingle();
     if (!ad) throw new PermanentError('This saved ad no longer exists.');
     const facts = [`Brand: ${ad.brand}. Platform: ${ad.platform}.`, `Headline: ${ad.headline ?? 'n/a'}`, `Body: ${ad.body ?? 'n/a'}`, `CTA: ${ad.cta ?? 'n/a'}`];

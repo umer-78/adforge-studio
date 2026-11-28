@@ -177,7 +177,7 @@ export const TOOLS: Tool[] = [
   tool({
     name: 'enhance_prompt',
     title: 'Improve a prompt',
-    description: 'Turns a rough idea into a detailed video or image prompt (shot, subject, motion, light, sound). Costs a small amount of Claude usage.',
+    description: 'Turns a rough idea into a detailed video or image prompt (shot, subject, motion, light, sound). Costs a small amount of AI text usage.',
     input: enhancePromptRequestSchema.omit({ parentId: true }),
     annotations: PAID,
     run: (a, call) => call(enhancePrompt, { method: 'POST', path: '/prompts/enhance', body: a }),

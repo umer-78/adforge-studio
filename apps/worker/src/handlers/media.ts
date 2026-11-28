@@ -223,7 +223,7 @@ async function queueAutoAnalysis(ctx: JobContext, asset: AssetRow, p: ProbeResul
   const { data: ws } = await ctx.sb.from('workspaces').select('settings').eq('id', asset.workspace_id).single();
   const settings = parseWorkspaceSettings(ws?.settings);
   if (!settings.autoAnalyze) return;
-  const [claude, openai, eleven] = await Promise.all([
+  const [llm, openai, eleven] = await Promise.all([
     llmAccess(asset.workspace_id),
     providerKey(asset.workspace_id, 'openai'),
     providerKey(asset.workspace_id, 'elevenlabs'),
@@ -231,7 +231,7 @@ async function queueAutoAnalysis(ctx: JobContext, asset: AssetRow, p: ProbeResul
   const steps: ('transcribe' | 'tags' | 'embed')[] = [];
   const speechLike = (asset.type === 'video' && p.hasAudio) || asset.type === 'audio';
   if (settings.autoTranscribe && speechLike && (openai || eleven) && (p.durationS ?? 0) <= 3600) steps.push('transcribe');
-  if (claude && (asset.type === 'video' || asset.type === 'image')) steps.push('tags');
+  if (llm && (asset.type === 'video' || asset.type === 'image')) steps.push('tags');
   if (openai) steps.push('embed');
   if (!steps.length) return;
   await ctx.enqueue('media.analyze', { assetId: asset.id, steps }, { idempotencyKey: `media.analyze:${asset.id}:auto`, priority: -1 });

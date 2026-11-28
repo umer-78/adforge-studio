@@ -13,14 +13,14 @@ export interface ProviderInfo {
 
 export const PROVIDER_INFO: Record<KeyProvider, ProviderInfo> = {
   anthropic: {
-    label: 'Anthropic (Claude)',
+    label: 'Anthropic',
     uses: 'Scripts, prompt enhancer, product research, ad scoring and the agent.',
     keyUrl: 'https://console.anthropic.com/settings/keys',
     placeholder: 'sk-ant-…',
   },
   gemini: {
     label: 'Google Gemini',
-    uses: 'Free alternative to Claude for scripts, the prompt enhancer, product research and ad scoring. Used only when no Claude key is set.',
+    uses: 'Free alternative to Anthropic for scripts, the prompt enhancer, product research and ad scoring. Used only when no Anthropic key is set.',
     keyUrl: 'https://aistudio.google.com/apikey',
     placeholder: 'AIza…',
   },
