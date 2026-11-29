@@ -5,7 +5,7 @@ import { unstable_rethrow } from 'next/navigation';
 import { connection, NextResponse, type NextRequest } from 'next/server';
 import * as z from 'zod';
 import { closedToGuests, guestRole } from '@/lib/guest-policy';
-import { isOpenAccessGuest, openAccessEnabled } from '@/lib/open-access';
+import { guestFullAccess, isOpenAccessGuest, openAccessEnabled } from '@/lib/open-access';
 import { sessionClient } from './supabase';
 
 export const SCOPES = ['read', 'write', 'generate', 'publish', 'ads'] as const;
@@ -42,7 +42,8 @@ export interface RouteOptions<B, Q> {
   /** [bucket, requests, window seconds], counted per workspace. */
   limit?: [string, number, number];
   /** Closed to the shared visitor account (account, keys, team and public pages). Publishing, ads and admin-only routes are closed to it anyway. */
-  noGuests?: boolean;
+  /** Closed to the shared visitor account; 'always' keeps it closed even with full guest access. */
+  noGuests?: boolean | 'always';
 }
 
 type RouteContext = { params: Promise<Record<string, string | string[]>> };
@@ -157,7 +158,7 @@ export async function resolveCaller(req: NextRequest, sb = serviceClient()): Pro
   // The shared visitor account works only while sign-in is off.
   if (guest && !openAccessEnabled()) throw NOT_ALLOWED();
   const { workspaceId, role } = await membership(sb, claims.sub, requested, joinedOnly(email));
-  return { userId: claims.sub, email, workspaceId, role: guest ? guestRole(role) : role, via: 'session', scopes: SCOPES, apiKeyId: null, guest };
+  return { userId: claims.sub, email, workspaceId, role: guest ? guestRole(role, guestFullAccess()) : role, via: 'session', scopes: SCOPES, apiKeyId: null, guest };
 }
 
 
@@ -242,7 +243,7 @@ export function route<B = undefined, Q = Record<string, string | string[]>>(opts
       const read = req.method === 'GET' || req.method === 'HEAD';
       if (caller.via === 'session' && !read) assertSameOrigin(req);
       const minRole = opts.role ?? (read ? 'viewer' : 'editor');
-      if (caller.guest && closedToGuests(opts, caller.role, minRole, read)) throw guestDenied();
+      if (caller.guest && closedToGuests(opts, caller.role, minRole, read, guestFullAccess())) throw guestDenied();
       requireRole(caller, minRole);
       // Browser sessions carry every scope; scopes limit API keys.
       if (caller.via === 'api_key') requireScope(caller, opts.scope ?? (read ? 'read' : 'write'));

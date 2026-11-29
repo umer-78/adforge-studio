@@ -30,3 +30,22 @@ describe('closedToGuests', () => {
     expect(closedToGuests({}, 'editor', 'owner')).toBe(true);
   });
 });
+
+describe('full guest access (GUEST_LIMITS not set)', () => {
+  it('makes the guest an admin, never the owner', () => {
+    expect(guestRole('editor', true)).toBe('admin');
+    expect(guestRole('owner', true)).toBe('admin');
+  });
+
+  it('opens keys, team, publishing, ads and admin routes', () => {
+    expect(closedToGuests({ noGuests: true }, 'admin', 'editor', false, true)).toBe(false);
+    expect(closedToGuests({ scope: 'publish' }, 'admin', 'editor', false, true)).toBe(false);
+    expect(closedToGuests({ scope: 'ads' }, 'admin', 'editor', false, true)).toBe(false);
+    expect(closedToGuests({}, 'admin', 'admin', false, true)).toBe(false);
+  });
+
+  it("keeps the shared account's own profile and deletion, and owner-only routes, closed", () => {
+    expect(closedToGuests({ noGuests: 'always' }, 'admin', 'viewer', false, true)).toBe(true);
+    expect(closedToGuests({}, 'admin', 'owner', false, true)).toBe(true);
+  });
+});

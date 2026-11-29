@@ -98,6 +98,8 @@ export interface Me {
   openAccess: boolean;
   /** This is the shared visitor account: account, keys, team, publishing and ads are the owner's. */
   guest: boolean;
+  /** The guest has owner-level access (sign-in off and GUEST_LIMITS not set). */
+  guestFullAccess: boolean;
 }
 
 export interface ProviderView {
