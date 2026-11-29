@@ -24,3 +24,4 @@ export * from './best-times';
 export * from './csv';
 export * from './bio';
 export * from './zip';
+export * from './static-ads';

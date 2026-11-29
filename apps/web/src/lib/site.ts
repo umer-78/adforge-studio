@@ -18,6 +18,7 @@ export const APP_PREFIXES = [
   '/voice',
   '/music',
   '/photo',
+  '/image-ads',
   '/motion',
   '/editor',
   '/templates',

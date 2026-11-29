@@ -15,6 +15,7 @@ export const JOB_PAYLOADS = {
   'ai.finalize': z.object({ generationId: id }),
   'ai.poll': z.object({ generationId: id }),
   'render.timeline': z.object({ renderId: id }),
+  'image.adset': z.object({ setId: id }),
   'publish.post': z.object({ postTargetId: id }),
   'publish.metrics': z.object({ postTargetId: id.optional() }),
   'publish.comment': z.object({ postTargetId: id }),
@@ -62,6 +63,7 @@ export const JOB_LABELS: Record<JobType, string> = {
   'ai.finalize': 'Saving generation',
   'ai.poll': 'Checking generation',
   'render.timeline': 'Rendering video',
+  'image.adset': 'Making image ads',
   'publish.post': 'Publishing',
   'publish.metrics': 'Syncing post metrics',
   'publish.comment': 'Posting the first comment',
@@ -84,7 +86,7 @@ export const JOB_LABELS: Record<JobType, string> = {
 
 /** Worker pools: heavy jobs run with lower concurrency. */
 export const JOB_POOLS: { name: string; types: JobType[]; concurrency: number; leaseS: number }[] = [
-  { name: 'render', types: ['render.timeline', 'variants.render'], concurrency: 1, leaseS: 1800 },
+  { name: 'render', types: ['render.timeline', 'variants.render', 'image.adset'], concurrency: 1, leaseS: 1800 },
   { name: 'media', types: ['media.process', 'audio.process', 'media.detect', 'media.check', 'media.sizes'], concurrency: 2, leaseS: 900 },
   {
     name: 'ai',
