@@ -1632,6 +1632,79 @@ export type Database = {
           },
         ]
       }
+      image_ad_sets: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          done: number
+          error: string | null
+          folder_id: string | null
+          id: string
+          items: Json
+          job_id: string | null
+          name: string
+          spec: Json
+          status: string
+          total: number
+          updated_at: string
+          workspace_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          done?: number
+          error?: string | null
+          folder_id?: string | null
+          id?: string
+          items?: Json
+          job_id?: string | null
+          name: string
+          spec: Json
+          status?: string
+          total?: number
+          updated_at?: string
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          done?: number
+          error?: string | null
+          folder_id?: string | null
+          id?: string
+          items?: Json
+          job_id?: string | null
+          name?: string
+          spec?: Json
+          status?: string
+          total?: number
+          updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "image_ad_sets_folder_id_fkey"
+            columns: ["folder_id"]
+            isOneToOne: false
+            referencedRelation: "folders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "image_ad_sets_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "image_ad_sets_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       inspiration_ads: {
         Row: {
           analysis: Json | null
