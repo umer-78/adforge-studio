@@ -1,4 +1,4 @@
-import type { AssetSource, AssetStatus, AssetType, BioTheme, Capability, LicenseKind, LicenseState, KeyProvider, ModelDef, ScriptLine, SizeMode } from '@adforge/core';
+import type { AssetSource, AssetStatus, AssetType, BioTheme, Capability, LicenseKind, LicenseState, KeyProvider, ModelDef, ScriptLine, SizeMode, ImageAdItem, ImageAdSpec } from '@adforge/core';
 
 /** Asset as the browser sees it: rows plus short-lived signed URLs. */
 export interface AssetView {
@@ -1008,4 +1008,19 @@ export interface SizeSlot {
   id: string;
   mode: SizeMode | null;
   original: boolean;
+}
+
+/** A static image ad set with its finished images. */
+export interface ImageAdSetView {
+  id: string;
+  name: string;
+  status: string;
+  total: number;
+  done: number;
+  error: string | null;
+  folderId: string | null;
+  jobId: string | null;
+  createdAt: string;
+  spec: ImageAdSpec | null;
+  items: (ImageAdItem & { asset: AssetView | null })[];
 }

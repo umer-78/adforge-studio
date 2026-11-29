@@ -9,6 +9,7 @@ import { cpuCount, memoryBytes, tmpRoot } from './util';
 /** Composition ids registered by @adforge/compositions. */
 export const TIMELINE_COMPOSITION_ID = 'Timeline';
 export const MOTION_COMPOSITION_ID = 'MotionTemplate';
+export const STATIC_AD_COMPOSITION_ID = 'StaticAd';
 
 let bundling: Promise<string> | null = null;
 

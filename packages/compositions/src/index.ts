@@ -2,7 +2,8 @@ export { TimelineComposition, type TimelineCompositionProps } from './timeline/T
 export { calculateTimelineMetadata } from './timeline/metadata';
 export { MotionTemplateComposition, calculateMotionMetadata, type MotionCompositionProps } from './motion/MotionComposition';
 export { MotionView, MOTION_COMPONENTS } from './motion';
-export { TIMELINE_COMPOSITION_ID, MOTION_COMPOSITION_ID } from './root';
+export { TIMELINE_COMPOSITION_ID, MOTION_COMPOSITION_ID, STATIC_AD_COMPOSITION_ID } from './root';
+export { StaticAdComposition, calculateStaticAdMetadata, type StaticAdProps } from './static/StaticAd';
 export { DEFAULT_RENDER_OPTIONS, type RenderOptions } from './context';
 export { layerRect, layerStyle, mediaLayout, maskStyle, type Rect } from './layout';
 export { timelineFonts, motionFonts, loadFonts, mergeFonts, type FontRequest } from './fonts';
