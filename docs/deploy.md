@@ -47,6 +47,9 @@ directly and build ZIP downloads from it, so its CORS rules must allow the websi
      guest stops working as soon as the variable is gone. You sign in as yourself at
      `/login?owner=1` (or from the account menu). Paid AI stops at $2 a day per workspace while it
      is on; set `AI_DAILY_CAP_USD` (on Vercel and Railway) to change it.
+     **For now guests get owner-level access** too (provider keys, team, publishing, ads), so the
+     studio works without your login. Set `GUEST_LIMITS=1` and redeploy to bring the limits above
+     back. Guests still cannot delete the workspace or the shared account.
    - `PEXELS_API_KEY` and `PIXABAY_API_KEY` (both free) to add stock photos and videos to the
      Free media page. Free music, sounds and photos from Openverse work without a key.
 4. Deploy. Then put the site's address in the Supabase URL settings (step 1.3) and in the

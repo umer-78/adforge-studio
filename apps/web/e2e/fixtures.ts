@@ -36,6 +36,7 @@ export const me: Me = {
   budget: { spentUsd: 23.84, budgetUsd: 100, remainingUsd: 76.16, hardStop: true },
   openAccess: false,
   guest: false,
+  guestFullAccess: false,
 };
 
 interface MediaSeed {
