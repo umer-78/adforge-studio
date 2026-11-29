@@ -7,6 +7,7 @@ import { adClone, inspirationAnalyze } from './clone';
 import { competitorsSync } from './competitors';
 import { aiFinalize, aiGenerate, aiPoll } from './generate';
 import { mediaCheck } from './checks';
+import { imageAdset } from './image-ads';
 import { mediaDetect, mediaProcess } from './media';
 import { productImport } from './product';
 import { publishComment, publishMetrics, publishPost } from './publish';
@@ -32,6 +33,7 @@ export const HANDLERS: HandlerMap = {
   'ai.finalize': aiFinalize,
   'ai.poll': aiPoll,
   'render.timeline': renderTimeline,
+  'image.adset': imageAdset,
   'publish.post': publishPost,
   'publish.metrics': publishMetrics,
   'publish.comment': publishComment,

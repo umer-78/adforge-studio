@@ -26,6 +26,7 @@ export type CompetitorRow = Row<'competitors'>;
 export type InspirationAdRow = Row<'inspiration_ads'>;
 export type AdBlueprintRow = Row<'ad_blueprints'>;
 export type VariantBatchRow = Row<'variant_batches'>;
+export type ImageAdSetRow = Row<'image_ad_sets'>;
 export type AgentRunRow = Row<'agent_runs'>;
 export type TemplateRow = Row<'templates'>;
 export type BrandKitRow = Row<'brand_kits'>;
