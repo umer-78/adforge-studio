@@ -194,7 +194,7 @@ export default function LandingPage() {
           <div className="hero-in mt-7 flex flex-wrap items-center justify-center gap-3" style={{ '--d': '0.9s' } as CSSProperties}>
             <Magnetic>
               <Link href="/dashboard" className={buttonVariants({ variant: 'brand', size: 'lg' })}>
-                Open the studio <ArrowRight />
+                Try the studio, no sign-up <ArrowRight />
               </Link>
             </Magnetic>
             <a href="#workflow" className={buttonVariants({ variant: 'outline', size: 'lg' })}>

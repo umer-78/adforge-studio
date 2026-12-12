@@ -13,7 +13,13 @@ export const metadata: Metadata = {
   title: { default: 'AdForge Studio', template: '%s · AdForge Studio' },
   description: 'Generate, edit, voice, score and publish ad videos and photos in one studio.',
   applicationName: 'AdForge Studio',
-  openGraph: { title: 'AdForge Studio', description: 'Ads that stop the scroll, made in one studio.', type: 'website' },
+  openGraph: {
+    title: 'AdForge Studio',
+    description: 'Ads that stop the scroll, made in one studio.',
+    type: 'website',
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'AdForge Studio: ads that stop the scroll' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'AdForge Studio', description: 'Ads that stop the scroll, made in one studio.', images: ['/og.jpg'] },
   robots: { index: true, follow: true },
 };
 
