@@ -23,7 +23,7 @@ export function GeneralSettings() {
   if (!me.data) return <Notice tone="error">Could not load your settings. {errorMessage(me.error)}</Notice>;
   return (
     <div className="space-y-6">
-      {me.data.guest && <Notice>You are visiting with sign-in off. Make and edit anything in the studio; the owner&apos;s account, keys, team and publishing settings are read-only here.</Notice>}
+      {me.data.guest && !me.data.guestFullAccess && <Notice>You are visiting with sign-in off. Make and edit anything in the studio; the owner&apos;s account, keys, team and publishing settings are read-only here.</Notice>}
       <ProfileSection me={me.data} />
       <WorkspaceSection me={me.data} />
       {!me.data.guest && <DeleteAccountSection />}

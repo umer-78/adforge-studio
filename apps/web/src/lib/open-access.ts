@@ -21,6 +21,15 @@ export function openAccessEnabled(): boolean {
   return ON.has((process.env.OPEN_ACCESS ?? '').trim().toLowerCase()) && ownerEmailList().length > 0;
 }
 
+/**
+ * While sign-in is off, the guest gets owner-level access (keys, team, publishing, ads), so the
+ * studio is fully usable without the owner's login. GUEST_LIMITS=1 brings back the editor-only
+ * guest: set it in the host's environment and redeploy.
+ */
+export function guestFullAccess(): boolean {
+  return openAccessEnabled() && !ON.has((process.env.GUEST_LIMITS ?? '').trim().toLowerCase());
+}
+
 /** The shared visitor account. `.invalid` is a reserved domain, so no mail is ever delivered to it. */
 export function openAccessGuestEmail(): string {
   return (process.env.OPEN_ACCESS_GUEST_EMAIL || 'open-access-guest@adforge.invalid').trim().toLowerCase();
