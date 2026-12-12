@@ -1,7 +1,7 @@
 import 'server-only';
 import { KEY_PROVIDERS, budgetStatus, features, hasServerKey, openAccessEmail, type KeyProvider, type ServiceClient } from '@adforge/core/server';
 import { JOB_LABELS, isRecord, type JobRow, type JobType } from '@adforge/core';
-import { GUEST_NAME } from '@/lib/open-access';
+import { GUEST_NAME, guestFullAccess } from '@/lib/open-access';
 import type { JobView, Me } from '@/lib/types';
 import type { Caller } from './api';
 
@@ -61,6 +61,7 @@ export async function loadMe(sb: ServiceClient, caller: Caller): Promise<Me> {
     budget,
     openAccess: !!openAccessEmail(),
     guest: caller.guest,
+    guestFullAccess: caller.guest && guestFullAccess(),
   };
 }
 
