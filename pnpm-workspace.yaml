@@ -12,4 +12,12 @@ ignoredBuiltDependencies:
 overrides:
   # typescript-estree 8.72 (through eslint-config-next) pins minimatch 10, which has a
   # ReDoS advisory fixed only in 11; typescript-estree 8.73 moved to 11 with the same call.
-  'minimatch@>=10 <11': ^11.0.1
+  'minimatch@>=10 <11.0.10': ^11.0.10
+  # Security fixes for packages pulled in by eslint, vite, remotion and node-html-parser.
+  'cross-spawn@>=7 <7.1.1': ^7.1.1
+  'ws@>=8 <8.23.0': ^8.23.0
+  'terser@>=5 <5.51.3': ^5.51.3
+  vite: ^8.4.4
+  'semver@>=7 <7.8.6': ^7.8.6
+  'semver@>=6 <6.3.2': ^6.3.2
+  'css-what@<8.1.0': ^8.1.0
