@@ -53,3 +53,7 @@ Other commands: `pnpm build`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm 
 
 See [docs/deploy.md](docs/deploy.md): Supabase for data, Vercel for the website and Railway for
 the worker. Every variable is described in [.env.example](.env.example).
+
+## License
+
+[MIT](LICENSE)
