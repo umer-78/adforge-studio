@@ -4,9 +4,25 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 
 /** Minimal accessible bar chart: one series, hover readout, animated in. */
-export function BarChart({ data, format = (v) => String(v), height = 140, className, label }: { data: { label: string; value: number }[]; format?: (v: number) => string; height?: number; className?: string; label: string }) {
+export function BarChart({ data, format = (v) => String(v), height = 140, className, label, emptyLabel }: { data: { label: string; value: number }[]; format?: (v: number) => string; height?: number; className?: string; label: string; emptyLabel?: string }) {
   const [hover, setHover] = useState<number | null>(null);
   const max = Math.max(...data.map((d) => d.value), 0) || 1;
+  // All zero draws as a row of hairlines, which reads as a broken chart. Say what it will show instead.
+  if (emptyLabel && data.every((d) => !(d.value > 0))) {
+    return (
+      <figure className={cn('space-y-2', className)} aria-label={label}>
+        <div className="flex h-5 items-baseline text-xs text-muted-foreground">{label}</div>
+        <div className="relative flex items-center justify-center rounded-xl border border-dashed border-border/70" style={{ height }}>
+          <div aria-hidden className="absolute inset-x-4 bottom-4 flex items-end gap-[3px] opacity-40">
+            {data.map((d, i) => (
+              <div key={d.label} className="flex-1 rounded-t-[2px] bg-muted-foreground/25" style={{ height: `${6 + ((i * 37) % 23)}px` }} />
+            ))}
+          </div>
+          <p className="relative max-w-[16rem] px-4 text-center text-sm text-muted-foreground">{emptyLabel}</p>
+        </div>
+      </figure>
+    );
+  }
   const active = hover != null ? data[hover] : null;
   return (
     <figure className={cn('space-y-2', className)} aria-label={label}>

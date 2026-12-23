@@ -98,9 +98,23 @@ function describe(a: ActivityRow): string {
       return `Recorded consent for ${s('subject') || 'a person'}`;
     case 'trash.emptied':
       return 'Emptied the trash';
+    case 'timeline.created':
+      return 'Created a timeline';
     default:
       return a.verb.replace(/[._]/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
   }
+}
+
+/** Runs of the same action (three timelines made in a row) read as one line with a count. */
+function groupActivity(items: ActivityRow[]): { a: ActivityRow; text: string; count: number }[] {
+  const out: { a: ActivityRow; text: string; count: number }[] = [];
+  for (const a of items) {
+    const text = describe(a);
+    const last = out[out.length - 1];
+    if (last && last.text === text) last.count += 1;
+    else out.push({ a, text, count: 1 });
+  }
+  return out;
 }
 
 const noopSubscribe = () => () => {};
@@ -218,7 +232,7 @@ export function DashboardView() {
                 )}
               </div>
               {budget && budget.budgetUsd > 0 && <Progress value={(budget.spentUsd / budget.budgetUsd) * 100} />}
-              <BarChart label="Daily spend" data={usage.data.daily.map((d) => ({ label: new Date(`${d.date}T00:00:00Z`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }), value: d.usd }))} format={(v) => formatUsd(v)} />
+              <BarChart label="Daily spend" emptyLabel="No spend yet. Every job shows its price before it runs." data={usage.data.daily.map((d) => ({ label: new Date(`${d.date}T00:00:00Z`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }), value: d.usd }))} format={(v) => formatUsd(v)} />
               {usage.data.byKind.length > 0 && <ShareBars data={usage.data.byKind.slice(0, 5).map((k) => ({ key: k.key, label: usageKindLabel(k.key), value: k.usd }))} format={(v) => formatUsd(v)} />}
             </div>
           ) : (
@@ -268,9 +282,12 @@ export function DashboardView() {
         <Tile i={13} title="Activity">
           {activity.data?.items.length ? (
             <ul className="space-y-2.5">
-              {activity.data.items.map((a, i) => (
+              {groupActivity(activity.data.items).map(({ a, text, count }, i) => (
                 <li key={a.id} className="rise-in flex items-start justify-between gap-3 text-sm" style={{ animationDelay: `${200 + i * 50}ms` }}>
-                  <span className="text-foreground/90">{describe(a)}</span>
+                  <span className="text-foreground/90">
+                    {text}
+                    {count > 1 && <span className="ml-1.5 rounded-full bg-muted px-1.5 py-px text-[11px] tabular-nums text-muted-foreground">×{count}</span>}
+                  </span>
                   <span className="shrink-0 text-xs text-muted-foreground">{timeAgo(a.created_at)}</span>
                 </li>
               ))}

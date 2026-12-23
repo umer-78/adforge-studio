@@ -316,7 +316,7 @@ export default function LandingPage() {
           <h2 className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-none tracking-tight">
             Your next ad <span className="text-gradient italic">starts here.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-md text-muted-foreground">Sign in to open the studio. Prices show before anything runs, and the budget cap keeps spending in check.</p>
+          <p className="mx-auto mt-4 max-w-md text-muted-foreground">Open it as a guest, no sign-up needed. Prices show before anything runs, and the budget cap keeps spending in check.</p>
           <div className="mt-8 flex justify-center">
             <Magnetic>
               <Link href="/dashboard" className={buttonVariants({ variant: 'brand', size: 'lg' })}>
