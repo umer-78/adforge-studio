@@ -24,7 +24,7 @@
     "@remotion/renderer": "4.0.544",
     "@supabase/supabase-js": "^2.118.0",
     "immer": "^11.2.9",
-    "node-html-parser": "^9.0.5",
+    "node-html-parser": "^9.0.22",
     "openai": "^7.45.1",
     "pino": "^10.4.0",
     "react": "19.3.0",
