@@ -20,7 +20,7 @@ function onScroll(cb: () => void) {
 }
 
 /** Floating header: clear over the hero, frosted once the page scrolls. */
-export function SiteHeader() {
+export function SiteHeader({ showSignIn = true }: { showSignIn?: boolean }) {
   const home = usePathname() === '/';
   const scrolled = useSyncExternalStore(onScroll, () => window.scrollY > 12, () => false);
 
@@ -43,9 +43,11 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/login" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'hidden sm:inline-flex')}>
-            Sign in
-          </Link>
+          {showSignIn && (
+            <Link href="/login" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'hidden sm:inline-flex')}>
+              Sign in
+            </Link>
+          )}
           <Magnetic>
             <Link href="/dashboard" className={buttonVariants({ variant: 'brand', size: 'sm' })}>
               Open the studio
