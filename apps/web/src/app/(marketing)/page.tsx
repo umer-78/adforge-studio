@@ -34,7 +34,10 @@ import { ScrubVideo } from '@/components/marketing/scrub-video';
 import { TiltCard } from '@/components/fx/tilt-card';
 import { Words } from '@/components/marketing/words';
 
-const DESCRIPTION = `Generate, edit, voice, score and publish ad videos and photos in one studio: ${MODELS.length} AI models, ${Object.keys(PLATFORM_SPECS).length} platforms, and the price shown before anything runs.`;
+// Variants of one model ("Kling 3 Pro (first + last)") show and count once.
+const modelNames = [...new Set(MODELS.map((m) => m.label.replace(/\s*\(.*\)$/, '')))];
+
+const DESCRIPTION = `Generate, edit, voice, score and publish ad videos and photos in one studio: ${modelNames.length} AI models, ${Object.keys(PLATFORM_SPECS).length} platforms, and the price shown before anything runs.`;
 
 export const metadata: Metadata = {
   title: { absolute: 'AdForge Studio: ads that stop the scroll' },
@@ -48,8 +51,6 @@ const platformList = `${platforms
   .slice(0, -1)
   .map((p) => p.label)
   .join(', ')} and ${platforms.at(-1)?.label}`;
-// Variants of one model ("Kling 3 Pro (first + last)") show once.
-const modelNames = [...new Set(MODELS.map((m) => m.label.replace(/\s*\(.*\)$/, '')))];
 const capabilityNames = Object.values(CAPABILITIES).map((c) => c.label);
 
 const SAMPLE_PROMPT = 'Slow push-in on a cream steel bottle on wet stone, soft morning light, droplets catching the sun';
@@ -125,7 +126,7 @@ const STEPS = [
 ];
 
 const STATS = [
-  { value: MODELS.length, label: 'AI models', note: 'video, image, voice and music' },
+  { value: modelNames.length, label: 'AI models', note: 'video, image, voice and music' },
   { value: Object.keys(CAPABILITIES).length, label: 'AI tools', note: 'from text to video to splitting stems' },
   { value: platforms.length, label: 'platforms', note: 'scheduled from one calendar' },
   { value: TIMELINE_TEMPLATES.length + MOTION_TEMPLATES.length, label: 'templates', note: `${TIMELINE_TEMPLATES.length} ad layouts and ${MOTION_TEMPLATES.length} motion templates` },
@@ -181,7 +182,7 @@ export default function LandingPage() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
               <span className="relative inline-flex size-1.5 rounded-full bg-success" />
             </span>
-            {MODELS.length} AI models · {platforms.length} platforms · one studio
+            {modelNames.length} AI models · {platforms.length} platforms · one studio
           </p>
           <h1 className="mt-5 font-display text-[clamp(3.2rem,8.5vw,7.25rem)] leading-[0.95] tracking-[-0.02em]">
             <Words text="Ads that stop" />
